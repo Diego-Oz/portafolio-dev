@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "projects": "Proyectos",
+    "email": "Email",
+    "softwareDeveloper": "Software Developer",
+    "experience": "Experiencia",
+    "skills": "Skills",
+    "about": "Sobre mí"
+  },
+  "hero": {
+    "available": "Disponible para trabajar",
+    "tag": "< Full-Stack Developer />",
+    "sub": "Desarrollo soluciones web con Angular, .NET y React — enfocado en rendimiento, claridad y trabajo en equipo.",
+    "terminal": "bienvenidos a este espacio...",
+    "cta1": "Ver proyectos",
+    "cta2": "Conóceme",
+    "statsYears": "Años exp.",
+    "statsCompanies": "Empresas",
+    "statsProjects": "Proyectos",
+    "badge1title": "Angular",
+    "badge1sub": "Frontend",
+    "badge2title": ".NET / C#",
+    "badge2sub": "Backend",
+    "badge3title": "SQL Server",
+    "badge3sub": "Data"
+  },
+  "experience": {
+    "title": "Experiencia",
+    "present": "Presente",
+    "items": [
+      {
+        "text": "Desarrollo y soporte de aplicaciones internas orientadas a procesos, automatización y operación estable.",
+        "bullets": [
+          "Angular + .NET para módulos internos, tablas, formularios y flujos.",
+          "Optimización SQL (incl. CTE) para listados/reportes y tiempos de respuesta.",
+          "Mejoras continuas y soporte a despliegues y usuarios."
+        ]
+      },
+      {
+        "text": "Construcción de proyectos para reforzar buenas prácticas, UI limpia y despliegues rápidos.",
+        "bullets": [
+          "Diseñar y maquetar plantillas Odoo (QWeb) para front/back office.",
+          "Prototipar y desarrollar un SaaS en Angular con Angular Material y RxJS.",
+          "Integrar estilos CSS/SCSS responsivos y Reactive Forms."
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Tecnologías con las que he trabajado",
+    "frontend": "Frontend",
+    "backend": "Backend & Core",
+    "tools": "Herramientas / DevOps"
+  },
+  "home": {
+    "projects": {
+      "title": "Proyectos",
+      "subtitle": "Selección de trabajo reciente",
+      "private": "Privado",
+      "public": "Público",
+      "viewDetails": "Ver detalles →"
+    },
+    "about": {
+      "title": "Sobre mí",
+      "bio1": "Soy Diego Ortiz, desarrollador de software enfocado en construir productos web con claridad, performance y mantenibilidad.",
+      "bio2": "Trabajo principalmente con Angular/.NET/SQL Server y también construyo interfaces modernas con Next.js.",
+      "bio3": "Me interesa la buena ingeniería: automatizar procesos, mejorar la experiencia del usuario y entregar soluciones que resuelvan problemas reales.",
+      "more": "Más sobre mí →",
+      "contact": "Contáctame"
+    },
+    "footer": "© {year} Diego Ortiz — Hecho con Next.js + Vercel."
+  },
+  "about": {
+    "back": "← Volver",
+    "eyebrow": "Conóceme mejor",
+    "headline": "Cada día busco construir la mejor versión de mí mismo.",
+    "subheadline": "Me interesa trabajar en soluciones que aporten valor real: claridad y colaboración.",
+    "education": {
+      "title": "Formación",
+      "subtitle": "Trayectoria académica",
+      "unibeTitle": "Ingeniería en Tecnologías Computacionales",
+      "unibeDesc": "Formación orientada a sistemas, desarrollo y enfoque práctico para resolver problemas reales.",
+      "itlaTitle": "Tecnólogo en Desarrollo de Software",
+      "itlaDesc": "Bases sólidas en desarrollo, buenas prácticas y construcción de soluciones con enfoque técnico.",
+      "pills": [
+        "Aprendizaje continuo",
+        "Trabajo en equipo",
+        "Enfoque práctico"
+      ]
+    },
+    "values": {
+      "title": "Valores",
+      "subtitle": "Cómo me gusta trabajar"
+    },
+    "community": {
+      "title": "Comunidad",
+      "orgName": "Fraternidad Misionera Lasallista (FML)",
+      "orgDesc": "Pertenezco a una comunidad donde se vive el servicio, la fraternidad y el compromiso. Esto se traduce en cómo trabajo: escuchar, colaborar, asumir responsabilidades y aportar al equipo.",
+      "orgLink": "Ver más sobre la comunidad",
+      "pills": [
+        "Misión",
+        "Comunidad",
+        "Trabajo en equipo"
+      ]
+    },
+    "footer": "© {year} Diego Ortiz — Hecho con Next.js."
+  },
+  "project": {
+    "back": "← Volver",
+    "notFound": "Proyecto no encontrado",
+    "private": "Privado",
+    "public": "Público",
+    "highlights": "Resumen",
+    "screenshots": "Capturas",
+    "privateImages": "* Imágenes genéricas/ilustrativas por confidencialidad.",
+    "note": "Nota"
+  }
+}

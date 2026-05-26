@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "email": "Email",
+    "softwareDeveloper": "Software Developer",
+    "experience": "Experience",
+    "skills": "Skills",
+    "about": "About"
+  },
+  "hero": {
+    "available": "Available for work",
+    "tag": "< Full-Stack Developer />",
+    "sub": "I build web solutions with Angular, .NET and React — focused on performance, clarity and teamwork.",
+    "terminal": "welcome to this space...",
+    "cta1": "View projects",
+    "cta2": "About me",
+    "statsYears": "Years exp.",
+    "statsCompanies": "Companies",
+    "statsProjects": "Projects",
+    "badge1title": "Angular",
+    "badge1sub": "Frontend",
+    "badge2title": ".NET / C#",
+    "badge2sub": "Backend",
+    "badge3title": "SQL Server",
+    "badge3sub": "Data"
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present",
+    "items": [
+      {
+        "text": "Development and support of internal process-oriented applications, automation, and stable operation.",
+        "bullets": [
+          "Angular + .NET for internal modules, tables, forms, and workflows.",
+          "SQL optimization (incl. CTEs) for reports/listings and response time improvements.",
+          "Continuous improvements and support for deployments and end users."
+        ]
+      },
+      {
+        "text": "Project development to reinforce best practices, clean UI, and fast deployments.",
+        "bullets": [
+          "Design and build Odoo (QWeb) templates for front/back office.",
+          "Prototype and develop a SaaS with Angular, Angular Material, and RxJS.",
+          "Integrate responsive CSS/SCSS styles and Reactive Forms."
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Technologies I've worked with",
+    "frontend": "Frontend",
+    "backend": "Backend & Core",
+    "tools": "Tools / DevOps"
+  },
+  "home": {
+    "projects": {
+      "title": "Projects",
+      "subtitle": "A selection of recent work",
+      "private": "Private",
+      "public": "Public",
+      "viewDetails": "View details →"
+    },
+    "about": {
+      "title": "About me",
+      "bio1": "I'm Diego Ortiz, a software developer focused on building web products with clarity, performance, and maintainability.",
+      "bio2": "I primarily work with Angular/.NET/SQL Server and also build modern interfaces with Next.js.",
+      "bio3": "I'm passionate about good engineering: automating processes, improving user experience, and delivering solutions that solve real problems.",
+      "more": "More about me →",
+      "contact": "Contact me"
+    },
+    "footer": "© {year} Diego Ortiz — Built with Next.js + Vercel."
+  },
+  "about": {
+    "back": "← Back",
+    "eyebrow": "Get to know me",
+    "headline": "Every day I strive to build the best version of myself.",
+    "subheadline": "I'm interested in working on solutions that bring real value: clarity and collaboration.",
+    "education": {
+      "title": "Education",
+      "subtitle": "Academic background",
+      "unibeTitle": "Computer Technology Engineering",
+      "unibeDesc": "Training focused on systems, development, and a practical approach to solving real-world problems.",
+      "itlaTitle": "Software Development Technologist",
+      "itlaDesc": "Strong fundamentals in development, best practices, and building solutions with a technical focus.",
+      "pills": [
+        "Continuous learning",
+        "Teamwork",
+        "Practical focus"
+      ]
+    },
+    "values": {
+      "title": "Values",
+      "subtitle": "How I like to work"
+    },
+    "community": {
+      "title": "Community",
+      "orgName": "Lasallian Missionary Brotherhood (FML)",
+      "orgDesc": "I belong to a community built on service, brotherhood and commitment. This shapes how I work: listening, collaborating, taking responsibility and contributing to the team.",
+      "orgLink": "Learn more about the community",
+      "pills": [
+        "Mission",
+        "Community",
+        "Teamwork"
+      ]
+    },
+    "footer": "© {year} Diego Ortiz — Built with Next.js."
+  },
+  "project": {
+    "back": "← Back",
+    "notFound": "Project not found",
+    "private": "Private",
+    "public": "Public",
+    "highlights": "Summary",
+    "screenshots": "Screenshots",
+    "privateImages": "* Generic/illustrative images for confidentiality.",
+    "note": "Note"
+  }
+}
