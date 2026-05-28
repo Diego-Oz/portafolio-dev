@@ -1,10 +1,10 @@
 import { getTranslations, getLocale } from 'next-intl/server'
 import { fetchPublishedProjects } from '@/lib/getProjects'
-import SkillsSection from '../SkillsSection'
-import ExperienceSection from '../ExperienceSection'
-import Hero from '../Hero'
-import ProjectsSection from '../ProjectsSection'
-import AboutSection from '../AboutSection'
+import Hero from '@/components/sections/Hero'
+import ExperienceSection from '@/components/sections/ExperienceSection'
+import SkillsSection from '@/components/sections/SkillsSection'
+import ProjectsSection from '@/components/sections/ProjectsSection'
+import AboutSection from '@/components/sections/AboutSection'
 
 export default async function Home() {
   const [t, locale] = await Promise.all([

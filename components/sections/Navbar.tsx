@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
-import ThemeToggle from './ThemeToggle'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 type SectionId = 'experiencia' | 'skills' | 'proyectos' | 'sobre-mi'
 

@@ -4,9 +4,9 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { Providers } from '../providers'
-import Navbar from '../Navbar'
-import ScrollToTop from '../ScrollToTop'
+import { Providers } from '@/components/providers'
+import Navbar from '@/components/sections/Navbar'
+import ScrollToTop from '@/components/ui/ScrollToTop'
 import '../globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
