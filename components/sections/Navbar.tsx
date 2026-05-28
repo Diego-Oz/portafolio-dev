@@ -56,10 +56,10 @@ function LocaleToggle() {
 }
 
 const NAV_ITEMS = [
-  { key: 'experience', href: '/#experiencia', section: 'experiencia' },
-  { key: 'skills',     href: '/#skills',      section: 'skills'      },
-  { key: 'projects',   href: '/#proyectos',   section: 'proyectos'   },
-  { key: 'about',      href: '/#sobre-mi',    section: 'sobre-mi'    },
+  { key: 'experience', href: '#experiencia', section: 'experiencia' },
+  { key: 'skills',     href: '#skills',      section: 'skills'      },
+  { key: 'projects',   href: '#proyectos',   section: 'proyectos'   },
+  { key: 'about',      href: '#sobre-mi',    section: 'sobre-mi'    },
 ] as const satisfies { key: string; href: string; section: SectionId }[]
 
 export default function Navbar() {
@@ -96,6 +96,10 @@ export default function Navbar() {
               <a
                 key={key}
                 href={href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
                 className={`rounded-lg px-3 py-1.5 text-xs transition ${
                   isActive
                     ? 'bg-blue-500/10 font-medium text-blue-600 dark:text-blue-400'

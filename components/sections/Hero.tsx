@@ -2,6 +2,58 @@
 
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import Lottie from 'lottie-react'
+import { useEffect, useState } from 'react'
+
+/* ── Developer Lottie animation ── */
+type LottieLayer = { ty: number; sc?: string }
+type LottieData = { layers?: LottieLayer[]; [key: string]: unknown }
+
+function removeWhiteBackground(data: LottieData): LottieData {
+  if (!data.layers) return data
+  return {
+    ...data,
+    layers: data.layers.filter((l) => {
+      // ty=1 is a solid-color layer — skip white ones (background rectangles)
+      if (l.ty === 1) {
+        const c = l.sc?.toLowerCase().replace(/\s/g, '')
+        if (!c) return false
+        if (c === '#ffffff' || c === '#fff' || c === 'rgb(255,255,255)') return false
+      }
+      return true
+    }),
+  }
+}
+
+function DeveloperAnimation() {
+  const [animationData, setAnimationData] = useState<LottieData | null>(null)
+
+  useEffect(() => {
+    fetch('/developer.json')
+      .then((r) => r.json())
+      .then((d: LottieData) => setAnimationData(removeWhiteBackground(d)))
+      .catch(() => null)
+  }, [])
+
+  if (!animationData) {
+    return (
+      <div className="flex h-72 w-full items-center justify-center rounded-3xl border
+        border-neutral-200 bg-neutral-100
+        dark:border-neutral-800 dark:bg-neutral-900">
+        <span className="font-mono text-xs text-neutral-400">{'<dev />'}</span>
+      </div>
+    )
+  }
+
+  return (
+    <Lottie
+      animationData={animationData}
+      loop
+      className="w-full"
+      style={{ background: 'transparent', filter: 'hue-rotate(-30deg) saturate(1.2)' }}
+    />
+  )
+}
 
 /* ── Floating badge around photo ── */
 function FloatingBadge({
@@ -29,7 +81,7 @@ function FloatingBadge({
         dark:border-neutral-700 dark:bg-neutral-900/95
         px-3 py-2 ${className}`}
     >
-      <span className="h-2 w-2 rounded-full bg-blue-500" />
+      <span className="h-2 w-2 rounded-full bg-blue-300" />
       <div className="leading-none">
         <p className="text-xs font-semibold text-neutral-900 dark:text-white">{title}</p>
         <p className="mt-0.5 text-[10px] text-neutral-500">{sub}</p>
@@ -96,13 +148,13 @@ export default function Hero() {
   const t = useTranslations('hero')
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-65px)] items-center overflow-hidden">
+    <section className="relative flex min-h-[calc(100dvh-65px)] items-center">
 
-      {/* Ambient glows */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/3 translate-x-1/3
-          rounded-full bg-blue-500/5 blur-[120px]" />
-        <div className="absolute bottom-0 left-0 h-64 w-64 -translate-x-1/2 translate-y-1/2
+      {/* Ambient glows — own overflow-hidden so they don't clip badges */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute right-1/4 top-1/4 h-[360px] w-[360px]
+          rounded-full bg-blue-500/6 blur-[100px]" />
+        <div className="absolute bottom-0 left-0 h-48 w-48 -translate-x-1/3 translate-y-1/3
           rounded-full bg-blue-500/4 blur-[80px]" />
       </div>
 
@@ -161,11 +213,13 @@ export default function Hero() {
               className="mt-8 flex flex-wrap gap-3"
             >
               <a href="#proyectos"
+                onClick={(e) => { e.preventDefault(); document.getElementById('proyectos')?.scrollIntoView({ behavior: 'smooth' }) }}
                 className="rounded-xl bg-blue-500 px-6 py-2.5 text-sm font-bold text-white
                   transition hover:bg-blue-600 active:scale-[0.97]">
                 {t('cta1')}
               </a>
               <a href="#sobre-mi"
+                onClick={(e) => { e.preventDefault(); document.getElementById('sobre-mi')?.scrollIntoView({ behavior: 'smooth' }) }}
                 className="rounded-xl border px-6 py-2.5 text-sm font-semibold transition
                   border-neutral-300 text-neutral-700
                   hover:border-blue-500/40 hover:text-blue-600
@@ -201,23 +255,14 @@ export default function Hero() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative hidden shrink-0 md:block md:w-72 lg:w-80"
+            className="relative hidden shrink-0 md:block md:w-72 lg:w-80 md:mx-10 md:-translate-y-8"
           >
             {/* Decorative rings */}
-            <div className="absolute inset-0 -m-6 rounded-full border border-blue-500/8 dark:border-blue-500/8" />
-            <div className="absolute inset-0 -m-12 rounded-full border border-blue-500/4 dark:border-blue-500/4" />
+            <div className="absolute inset-0 -m-6 rounded-full border border-blue-300/15" />
+            <div className="absolute inset-0 -m-12 rounded-full border border-blue-300/8" />
 
-            {/* Photo */}
-            <div className="overflow-hidden rounded-3xl border
-              border-neutral-200 bg-neutral-100
-              dark:border-neutral-800 dark:bg-neutral-900
-              shadow-[0_0_80px_rgba(59,130,246,0.08)]">
-              <img
-                src="/about/profile.png"
-                alt="Diego Ortiz"
-                className="w-full object-cover"
-              />
-            </div>
+            {/* Lottie animation */}
+            <DeveloperAnimation />
 
             {/* Floating badges */}
             <FloatingBadge
