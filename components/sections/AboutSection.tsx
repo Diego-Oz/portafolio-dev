@@ -294,7 +294,9 @@ export default function AboutSection() {
                 {t('about.more')}
               </button>
               <a
-                href="mailto:ortizdiego1507@gmail.com"
+                href="https://wa.me/18493945649"
+                target="_blank"
+                rel="noreferrer"
                 className="rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white
                   transition hover:bg-blue-600 active:scale-[0.97]"
               >
