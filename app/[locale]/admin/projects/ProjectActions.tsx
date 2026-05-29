@@ -2,6 +2,7 @@
 
 import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { deleteProject, togglePublished } from '@/app/actions/projects'
 
 type Props = {
@@ -13,9 +14,10 @@ type Props = {
 export function ProjectActions({ id, published, editHref }: Props) {
   const [pending, startTransition] = useTransition()
   const router = useRouter()
+  const t = useTranslations('admin')
 
   function handleDelete() {
-    if (!confirm('Delete this project?')) return
+    if (!confirm(t('deleteConfirm'))) return
     startTransition(async () => {
       await deleteProject(id)
       router.refresh()
@@ -40,14 +42,14 @@ export function ProjectActions({ id, published, editHref }: Props) {
             : 'bg-white/10 text-white/40 hover:bg-white/20'
         }`}
       >
-        {published ? 'Published' : 'Draft'}
+        {published ? t('published') : t('draft')}
       </button>
 
       <a
         href={editHref}
         className="rounded-lg border border-white/10 px-3 py-1 text-xs text-white/60 transition hover:border-white/30 hover:text-white"
       >
-        Edit
+        {t('edit')}
       </a>
 
       <button
@@ -55,7 +57,7 @@ export function ProjectActions({ id, published, editHref }: Props) {
         disabled={pending}
         className="rounded-lg border border-red-500/20 px-3 py-1 text-xs text-red-400/60 transition hover:border-red-500/40 hover:text-red-400"
       >
-        Delete
+        {t('delete')}
       </button>
     </div>
   )

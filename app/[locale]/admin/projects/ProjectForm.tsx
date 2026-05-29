@@ -120,12 +120,14 @@ function ThumbnailUploader({
   const [uploadError, setUploadError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const ALLOWED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'])
+
   async function handleFile(file: File) {
     setUploadError(null)
 
-    // validate
-    if (!file.type.startsWith('image/')) {
-      setUploadError('Solo se aceptan imágenes.')
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
+    if (!file.type.startsWith('image/') || !ALLOWED_EXTENSIONS.has(ext)) {
+      setUploadError('Solo se aceptan imágenes JPG, PNG, WEBP, GIF o AVIF.')
       return
     }
     if (file.size > 5 * 1024 * 1024) {
@@ -137,7 +139,6 @@ function ThumbnailUploader({
 
     try {
       const supabase = createClient()
-      const ext = file.name.split('.').pop()
       const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
 
       const { error } = await supabase.storage

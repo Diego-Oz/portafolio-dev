@@ -5,7 +5,29 @@
     "softwareDeveloper": "Software Developer",
     "experience": "Experiencia",
     "skills": "Skills",
-    "about": "Sobre mí"
+    "about": "Sobre mí",
+    "scrollToTop": "Volver al inicio"
+  },
+  "admin": {
+    "panel": "Panel Admin",
+    "projects": "Proyectos",
+    "logout": "↩ Cerrar sesión",
+    "portfolio": "← Portfolio",
+    "newProject": "+ Nuevo proyecto",
+    "noProjects": "No hay proyectos aún. Crea el primero.",
+    "total": "{count} total",
+    "published": "Publicado",
+    "draft": "Borrador",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar este proyecto?",
+    "table": {
+      "order": "#",
+      "title": "Título",
+      "category": "Categoría",
+      "visibility": "Visibilidad",
+      "actions": "Acciones"
+    }
   },
   "hero": {
     "available": "Disponible para trabajar",
@@ -105,6 +127,12 @@
       ]
     },
     "footer": "© {year} Diego Ortiz — Hecho con Next.js."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o fue movida a otra dirección.",
+    "back": "← Volver al inicio"
   },
   "project": {
     "back": "← Volver",

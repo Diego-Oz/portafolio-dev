@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { getLocale } from 'next-intl/server'
 
 export async function login(
   _prevState: string | null,
@@ -16,11 +17,13 @@ export async function login(
 
   if (error) return error.message
 
-  redirect('/es/admin/projects')
+  const locale = await getLocale()
+  redirect(`/${locale}/admin/projects`)
 }
 
 export async function logout() {
   const supabase = await createClient()
   await supabase.auth.signOut()
-  redirect('/es/admin/login')
+  const locale = await getLocale()
+  redirect(`/${locale}/admin/login`)
 }

@@ -9,12 +9,58 @@ import Navbar from '@/components/sections/Navbar'
 import ScrollToTop from '@/components/ui/ScrollToTop'
 import '../globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'], display: 'swap' })
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'swap' })
 
-export const metadata: Metadata = {
-  title: 'Diego Ortiz | Portfolio',
-  description: 'Full-Stack Developer — Angular, .NET, React, SQL Server',
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://diegoortiz.dev'
+
+const meta = {
+  es: {
+    title: 'Diego Ortiz | Desarrollador de Software',
+    description:
+      'Desarrollador de software enfocado en construir productos web con claridad, performance y mantenibilidad. Angular, .NET, React, SQL Server.',
+  },
+  en: {
+    title: 'Diego Ortiz | Software Developer',
+    description:
+      'Software developer focused on building web products with clarity, performance, and maintainability. Angular, .NET, React, SQL Server.',
+  },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const { title, description } = meta[locale as 'es' | 'en'] ?? meta.es
+  const url = `${SITE_URL}/${locale}`
+
+  return {
+    title,
+    description,
+    metadataBase: new URL(SITE_URL),
+    authors: [{ name: 'Diego Ortiz' }],
+    alternates: {
+      canonical: url,
+      languages: { es: `${SITE_URL}/es`, en: `${SITE_URL}/en` },
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: 'Diego Ortiz',
+      locale: locale === 'es' ? 'es_DO' : 'en_US',
+      type: 'website',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/og-image.png'],
+    },
+  }
 }
 
 export default async function LocaleLayout({

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import ThemeToggle from '@/components/ui/ThemeToggle'
+import { siteConfig } from '@/lib/config'
 
 type SectionId = 'experiencia' | 'skills' | 'proyectos' | 'sobre-mi'
 
@@ -113,19 +114,19 @@ export default function Navbar() {
 
           <div className="mx-2 h-4 w-px bg-neutral-200 dark:bg-neutral-800" />
 
-          <a href="mailto:ortizdiego1507@gmail.com"
+          <a href={`mailto:${siteConfig.email}`}
             className="rounded-lg px-3 py-1.5 text-xs text-neutral-600 transition
               hover:bg-neutral-100 hover:text-neutral-900
               dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white">
             {t('email')}
           </a>
-          <a href="https://github.com/Diego-Oz" target="_blank" rel="noreferrer"
+          <a href={siteConfig.github.url} target="_blank" rel="noreferrer"
             className="rounded-lg px-3 py-1.5 text-xs text-neutral-600 transition
               hover:bg-neutral-100 hover:text-neutral-900
               dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white">
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/diego-croussett" target="_blank" rel="noreferrer"
+          <a href={siteConfig.linkedin.url} target="_blank" rel="noreferrer"
             className="rounded-lg px-3 py-1.5 text-xs text-neutral-600 transition
               hover:bg-neutral-100 hover:text-neutral-900
               dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white">

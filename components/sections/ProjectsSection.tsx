@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ExternalLink, X } from 'lucide-react'
+import Image from 'next/image'
 import type { ViewProject } from '@/lib/getProjects'
 
 function useReveal(threshold = 0.12) {
@@ -22,6 +23,38 @@ function useReveal(threshold = 0.12) {
   return { ref, visible }
 }
 
+function useFocusTrap(enabled: boolean) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.key !== 'Tab' || !ref.current) return
+    const focusable = Array.from(
+      ref.current.querySelectorAll<HTMLElement>(
+        'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hasAttribute('disabled'))
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last?.focus() }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first?.focus() }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!enabled || !ref.current) return
+    const firstFocusable = ref.current.querySelector<HTMLElement>(
+      'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+    )
+    firstFocusable?.focus()
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [enabled, handleKeyDown])
+
+  return ref
+}
+
 /* ── Modal ── */
 function ProjectModal({
   project: p,
@@ -32,6 +65,7 @@ function ProjectModal({
 }) {
   const t = useTranslations('project')
   const isPrivate = p.visibility === 'private'
+  const trapRef = useFocusTrap(true)
 
   return (
     <motion.div
@@ -49,6 +83,7 @@ function ProjectModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        ref={trapRef}
         className="relative z-10 flex max-h-[90dvh] w-full max-w-2xl flex-col
           overflow-hidden rounded-2xl border shadow-2xl
           border-neutral-200 bg-white
@@ -58,7 +93,7 @@ function ProjectModal({
         {/* Thumbnail */}
         <div className="relative h-52 shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
           {p.thumbnail && (
-            <img src={p.thumbnail} alt={p.title} className="h-full w-full object-cover" />
+            <Image src={p.thumbnail} alt={p.title} fill sizes="(max-width: 768px) 100vw, 672px" className="object-cover" />
           )}
           <button
             onClick={onClose}
@@ -177,15 +212,16 @@ function ProjectCard({
         from-transparent via-blue-500/50 to-transparent
         opacity-0 transition group-hover:opacity-100" />
 
-      <div className="h-44 overflow-hidden border-b
+      <div className="relative h-44 overflow-hidden border-b
         border-neutral-200 bg-neutral-100
         dark:border-neutral-800 dark:bg-neutral-900">
         {p.thumbnail && (
-          <img
+          <Image
             src={p.thumbnail}
             alt={p.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-            loading="lazy"
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover transition duration-500 group-hover:scale-[1.04]"
           />
         )}
       </div>

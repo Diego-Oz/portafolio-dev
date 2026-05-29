@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 import { ProjectActions } from './ProjectActions'
 
@@ -17,7 +18,7 @@ export default async function AdminProjectsPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const supabase = await createClient()
+  const [supabase, t] = await Promise.all([createClient(), getTranslations('admin')])
 
   const { data: projects } = await supabase
     .from('projects')
@@ -28,33 +29,33 @@ export default async function AdminProjectsPage({
     <div className="p-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-white">Projects</h1>
+          <h1 className="text-xl font-semibold text-white">{t('projects')}</h1>
           <p className="mt-0.5 text-sm text-white/40">
-            {projects?.length ?? 0} total
+            {t('total', { count: projects?.length ?? 0 })}
           </p>
         </div>
         <Link
           href={`/${locale}/admin/projects/new`}
           className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-white/90"
         >
-          + New project
+          {t('newProject')}
         </Link>
       </div>
 
       <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
         {!projects?.length ? (
           <div className="px-6 py-12 text-center text-sm text-white/30">
-            No projects yet. Create your first one.
+            {t('noProjects')}
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead className="border-b border-white/10 text-left text-xs text-white/30">
               <tr>
-                <th className="px-4 py-3 font-normal">#</th>
-                <th className="px-4 py-3 font-normal">Title</th>
-                <th className="px-4 py-3 font-normal">Category</th>
-                <th className="px-4 py-3 font-normal">Visibility</th>
-                <th className="px-4 py-3 font-normal">Actions</th>
+                <th className="px-4 py-3 font-normal">{t('table.order')}</th>
+                <th className="px-4 py-3 font-normal">{t('table.title')}</th>
+                <th className="px-4 py-3 font-normal">{t('table.category')}</th>
+                <th className="px-4 py-3 font-normal">{t('table.visibility')}</th>
+                <th className="px-4 py-3 font-normal">{t('table.actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">

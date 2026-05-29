@@ -1,6 +1,7 @@
 import { getTranslations, getLocale } from 'next-intl/server'
 import { fetchPublishedProjects } from '@/lib/getProjects'
 import Hero from '@/components/sections/Hero'
+import { siteConfig } from '@/lib/config'
 import ExperienceSection from '@/components/sections/ExperienceSection'
 import SkillsSection from '@/components/sections/SkillsSection'
 import ProjectsSection from '@/components/sections/ProjectsSection'
@@ -30,12 +31,12 @@ export default async function Home() {
               {t('footer', { year: new Date().getFullYear() })}
             </p>
             <div className="flex items-center gap-4">
-              <a href="https://github.com/Diego-Oz" target="_blank" rel="noreferrer"
+              <a href={siteConfig.github.url} target="_blank" rel="noreferrer"
                 className="font-mono text-[11px] text-neutral-400 transition hover:text-neutral-600
                   dark:text-neutral-700 dark:hover:text-neutral-400">
                 GitHub
               </a>
-              <a href="https://www.linkedin.com/in/diego-croussett" target="_blank" rel="noreferrer"
+              <a href={siteConfig.linkedin.url} target="_blank" rel="noreferrer"
                 className="font-mono text-[11px] text-neutral-400 transition hover:text-neutral-600
                   dark:text-neutral-700 dark:hover:text-neutral-400">
                 LinkedIn

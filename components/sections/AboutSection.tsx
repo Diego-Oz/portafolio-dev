@@ -1,9 +1,42 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ExternalLink, X, Heart, Users, Handshake } from 'lucide-react'
+import { siteConfig } from '@/lib/config'
+
+function useFocusTrap(enabled: boolean) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (e.key !== 'Tab' || !ref.current) return
+    const focusable = Array.from(
+      ref.current.querySelectorAll<HTMLElement>(
+        'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hasAttribute('disabled'))
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last?.focus() }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first?.focus() }
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!enabled || !ref.current) return
+    const firstFocusable = ref.current.querySelector<HTMLElement>(
+      'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'
+    )
+    firstFocusable?.focus()
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [enabled, handleKeyDown])
+
+  return ref
+}
 
 const educationMeta = [
   { key: 'unibe', org: 'UNIBE', date: '2022—2025', img: '/about/unibe.jpeg',
@@ -31,6 +64,7 @@ function AboutModal({ onClose }: { onClose: () => void }) {
   const lang: 'es' | 'en' = locale === 'en' ? 'en' : 'es'
   const pills = t.raw('education.pills') as string[]
   const communityPills = t.raw('community.pills') as string[]
+  const trapRef = useFocusTrap(true)
 
   return (
     <motion.div
@@ -48,6 +82,7 @@ function AboutModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        ref={trapRef}
         className="relative z-10 flex max-h-[90dvh] w-full max-w-3xl flex-col
           overflow-hidden rounded-2xl border shadow-2xl
           border-neutral-200 bg-white
@@ -106,6 +141,7 @@ function AboutModal({ onClose }: { onClose: () => void }) {
                         src={item.img}
                         alt={item.org}
                         className="h-36 w-full object-cover sm:h-full"
+                        loading="lazy"
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-center gap-3 border-t p-4
@@ -192,6 +228,7 @@ function AboutModal({ onClose }: { onClose: () => void }) {
                     src="/about/fml-1.png"
                     alt="Comunidad / FML"
                     className="h-44 w-full object-cover sm:h-full"
+                    loading="lazy"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-center gap-4 border-t p-4
@@ -294,7 +331,7 @@ export default function AboutSection() {
                 {t('about.more')}
               </button>
               <a
-                href="https://wa.me/18493945649"
+                href={siteConfig.whatsapp.url}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white

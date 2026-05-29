@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { logout } from '@/app/actions/auth'
+import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
 
 export default async function AdminLayout({
@@ -10,21 +11,18 @@ export default async function AdminLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const supabase = await createClient()
+  const [supabase, t] = await Promise.all([createClient(), getTranslations('admin')])
   const { data: { user } } = await supabase.auth.getUser()
 
-  // Login page: no sidebar
   if (!user) return <>{children}</>
 
   return (
     <div className="flex min-h-screen">
       <aside className="flex w-56 shrink-0 flex-col border-r border-neutral-800 bg-neutral-950 text-white">
         <div className="border-b border-neutral-800 px-5 py-4">
-          <p className="text-xs text-neutral-500">Admin Panel</p>
+          <p className="text-xs text-neutral-500">{t('panel')}</p>
           <p className="mt-0.5 text-sm font-semibold text-white">Diego Ortiz</p>
-          {user && (
-            <p className="mt-0.5 truncate text-[11px] text-neutral-500">{user.email}</p>
-          )}
+          <p className="mt-0.5 truncate text-[11px] text-neutral-500">{user.email}</p>
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 p-3">
@@ -32,7 +30,7 @@ export default async function AdminLayout({
             href={`/${locale}/admin/projects`}
             className="rounded-lg px-3 py-2 text-sm text-neutral-400 transition hover:bg-neutral-800 hover:text-white"
           >
-            📁 Projects
+            📁 {t('projects')}
           </Link>
         </nav>
 
@@ -42,14 +40,14 @@ export default async function AdminLayout({
               type="submit"
               className="w-full rounded-lg px-3 py-2 text-left text-sm text-neutral-500 transition hover:bg-neutral-800 hover:text-white"
             >
-              ↩ Logout
+              {t('logout')}
             </button>
           </form>
           <Link
             href={`/${locale}`}
             className="mt-1 block rounded-lg px-3 py-2 text-sm text-neutral-500 transition hover:bg-neutral-800 hover:text-white"
           >
-            ← Portfolio
+            {t('portfolio')}
           </Link>
         </div>
       </aside>

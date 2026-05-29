@@ -1,46 +1,73 @@
 'use server'
 
+import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { getLocale } from 'next-intl/server'
 
-function parseFormData(formData: FormData) {
-  const stack = (formData.get('stack') as string)
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
+const optionalUrl = z.preprocess(
+  (val) => (!val || val === '' ? null : val),
+  z.string().url().nullable()
+)
 
-  const highlights_es = (formData.get('highlights_es') as string)
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean)
+const projectSchema = z.object({
+  slug: z
+    .string()
+    .min(1, 'Slug is required')
+    .regex(/^[a-z0-9-]+$/, 'Slug must be lowercase alphanumeric with hyphens only'),
+  title_es: z.string().min(1, 'Spanish title is required'),
+  title_en: z.string().min(1, 'English title is required'),
+  description_es: z.string().min(1, 'Spanish description is required'),
+  description_en: z.string().min(1, 'English description is required'),
+  category: z.enum(['frontend', 'backend', 'fullstack', 'design', 'data', 'other']),
+  visibility: z.enum(['public', 'private']),
+  stack: z.array(z.string().min(1)).default([]),
+  thumbnail_url: optionalUrl,
+  repo_url: optionalUrl,
+  demo_url: optionalUrl,
+  figma_url: optionalUrl,
+  video_url: optionalUrl,
+  highlights_es: z.array(z.string()).default([]),
+  highlights_en: z.array(z.string()).default([]),
+  private_note_es: z.preprocess((v) => v || null, z.string().nullable()),
+  private_note_en: z.preprocess((v) => v || null, z.string().nullable()),
+  published: z.boolean().default(false),
+  order_index: z.number().int().min(0).default(0),
+})
 
-  const highlights_en = (formData.get('highlights_en') as string)
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean)
-
-  return {
-    slug: formData.get('slug') as string,
-    title_es: formData.get('title_es') as string,
-    title_en: formData.get('title_en') as string,
-    description_es: formData.get('description_es') as string,
-    description_en: formData.get('description_en') as string,
-    category: formData.get('category') as string,
-    visibility: formData.get('visibility') as string,
-    stack,
-    thumbnail_url: (formData.get('thumbnail_url') as string) || null,
-    repo_url: (formData.get('repo_url') as string) || null,
-    demo_url: (formData.get('demo_url') as string) || null,
-    figma_url: (formData.get('figma_url') as string) || null,
-    video_url: (formData.get('video_url') as string) || null,
-    highlights_es,
-    highlights_en,
-    private_note_es: (formData.get('private_note_es') as string) || null,
-    private_note_en: (formData.get('private_note_en') as string) || null,
+function parseFormData(formData: FormData): { data: z.infer<typeof projectSchema> | null; error: string | null } {
+  const raw = {
+    slug: formData.get('slug'),
+    title_es: formData.get('title_es'),
+    title_en: formData.get('title_en'),
+    description_es: formData.get('description_es'),
+    description_en: formData.get('description_en'),
+    category: formData.get('category'),
+    visibility: formData.get('visibility'),
+    stack: ((formData.get('stack') as string) ?? '')
+      .split(',').map((s) => s.trim()).filter(Boolean),
+    thumbnail_url: formData.get('thumbnail_url'),
+    repo_url: formData.get('repo_url'),
+    demo_url: formData.get('demo_url'),
+    figma_url: formData.get('figma_url'),
+    video_url: formData.get('video_url'),
+    highlights_es: ((formData.get('highlights_es') as string) ?? '')
+      .split('\n').map((s) => s.trim()).filter(Boolean),
+    highlights_en: ((formData.get('highlights_en') as string) ?? '')
+      .split('\n').map((s) => s.trim()).filter(Boolean),
+    private_note_es: formData.get('private_note_es'),
+    private_note_en: formData.get('private_note_en'),
     published: formData.get('published') === 'on',
     order_index: parseInt((formData.get('order_index') as string) ?? '0') || 0,
   }
+
+  const result = projectSchema.safeParse(raw)
+  if (!result.success) {
+    const first = result.error.issues[0]
+    return { data: null, error: `${first.path.join('.')}: ${first.message}` }
+  }
+  return { data: result.data, error: null }
 }
 
 function revalidateAll() {
@@ -52,11 +79,16 @@ export async function createProject(
   _prevState: string | null,
   formData: FormData
 ): Promise<string | null> {
+  const { data, error: parseError } = parseFormData(formData)
+  if (parseError || !data) return parseError
+
   const supabase = await createClient()
-  const { error } = await supabase.from('projects').insert(parseFormData(formData))
+  const { error } = await supabase.from('projects').insert(data)
   if (error) return error.message
+
   revalidateAll()
-  redirect('/es/admin/projects')
+  const locale = await getLocale()
+  redirect(`/${locale}/admin/projects`)
 }
 
 export async function updateProject(
@@ -64,14 +96,19 @@ export async function updateProject(
   _prevState: string | null,
   formData: FormData
 ): Promise<string | null> {
+  const { data, error: parseError } = parseFormData(formData)
+  if (parseError || !data) return parseError
+
   const supabase = await createClient()
   const { error } = await supabase
     .from('projects')
-    .update(parseFormData(formData))
+    .update(data)
     .eq('id', id)
   if (error) return error.message
+
   revalidateAll()
-  redirect('/es/admin/projects')
+  const locale = await getLocale()
+  redirect(`/${locale}/admin/projects`)
 }
 
 export async function deleteProject(id: string): Promise<void> {
